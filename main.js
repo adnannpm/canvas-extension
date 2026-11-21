@@ -8,6 +8,8 @@ const choose = document.getElementById("choose");
 const distance_range = document.getElementById("distance_range");
 const distance_range_input = document.getElementById("distance_range_input");
 const distance_btn = document.getElementById("distance_btn");
+const deleteBtn = document.getElementById("delete");
+const clearBtn = document.getElementById("clear");
 
 // canvas logic
 const canvas = document.getElementById("canvas");
@@ -15,11 +17,12 @@ const context = canvas.getContext("2d");
 
 let posX = 0;
 let posY = 0;
-let circles = [];
+let circlesSaved = JSON.parse(localStorage.getItem("circles") ?? "[]");
+
 let zoom = 1;
 let selectedCircle = null;
 let connectingFrom = null;
-let connections = [];
+let connectionsSaved = JSON.parse(localStorage.getItem("connections") ?? "[]");
 let connectingTo = null;
 
 const window_width = window.innerWidth;
@@ -64,6 +67,46 @@ connect.addEventListener("click", () => {
   choose.style.display = "block";
 });
 
+// menghapus node
+deleteBtn.addEventListener("click", () => {
+  if (!selectedCircle) return;
+  const node = selectedCircle;
+  circles.splice(circles.indexOf(node), 1);
+
+  for (let i = connections.length - 1; i >= 0; i--) {
+    const { from, to } = connections[i];
+    if (from === node || to === node) {
+      connections.splice(i, 1);
+    }
+  }
+
+  if (connectingFrom === node || connectingTo === node) {
+    connectingFrom = null;
+    connectingTo = null;
+    choose.style.display = "none";
+    distance_range.style.display = "none";
+  }
+
+  selectedCircle = null;
+  connect.disabled = true;
+  render();
+});
+
+// clear semua node
+clearBtn.addEventListener("click", () => {
+  circles.length = 0;
+  connections.length = 0;
+
+  selectedCircle = null;
+  connectingFrom = null;
+  connectingTo = null;
+
+  deleteBtn.disabled = true;
+  connect.disabled = true;
+
+  render();
+});
+
 save.addEventListener("click", () => {
   const dataURL = canvas.toDataURL("image/png");
   const link = document.createElement("a");
@@ -95,7 +138,6 @@ function render() {
 
   for (const circle of circles) {
     circle.draw(context);
-    console.log(circles);
   }
 
   context.restore();
@@ -146,14 +188,15 @@ canvas.addEventListener("click", (e) => {
   }
   selectedCircle = clickedCircle || null;
   connect.disabled = !selectedCircle;
+  deleteBtn.disabled = !selectedCircle;
   render();
 });
 
 distance_btn.addEventListener("click", () => {
-  if(!connectingFrom || !connectingTo) return;
+  if (!connectingFrom || !connectingTo) return;
 
-  const input = distance_range_input.value.trim()
-  const range = Number(input)
+  const input = distance_range_input.value.trim();
+  const range = Number(input);
 
   connections.push({
     from: connectingFrom,
@@ -161,9 +204,11 @@ distance_btn.addEventListener("click", () => {
     range: range,
   });
 
+  localStorage.setItem("connections", JSON.stringify(connections));
+
   connectingFrom = null;
-  connectingTo = null
-  distance_range.style.display = "none"
+  connectingTo = null;
+  distance_range.style.display = "none";
 
   render();
 });
@@ -174,6 +219,7 @@ node_create.addEventListener("click", () => {
     const c = new Circle(posX, posY, 50, node_name.value);
 
     circles.push(c);
+    localStorage.setItem("circles", JSON.stringify(circles));
     render();
 
     forms_create_node.style.display = "none";
@@ -196,3 +242,7 @@ document.addEventListener("click", (e) => {
     forms_create_node.style.display = "none";
   }
 });
+
+let circles = circlesSaved.map(({ xpos, ypos, radius, text }) => new Circle(xpos, ypos, radius, text));
+let connections = connectionsSaved;
+render();

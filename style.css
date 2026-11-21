@@ -4,16 +4,16 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     margin: 0;
 }
 
-canvas{
+canvas {
     display: block;
     background-image: url('grid.svg');
 }
 
-.navbar{
+.navbar {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -28,13 +28,13 @@ canvas{
     margin-top: 12px;
 }
 
-.navbar > button{
+.navbar > button {
     border: none;
     font-family: 'Courier New', Courier, monospace;
     cursor: pointer;
 }
 
-.create_node_forms{
+.create_node_forms {
     display: none;
     position: absolute;
     background-color: white;
@@ -43,12 +43,12 @@ canvas{
     border-radius: .5rem;
 }
 
-.create_node_forms > h4{
+.create_node_forms > h4 {
     font-family: 'Courier New', Courier, monospace;
     margin-bottom: 2px;
 }
 
-.choose{
+.choose {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
