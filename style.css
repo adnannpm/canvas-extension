@@ -1,0 +1,58 @@
+*, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+}
+
+canvas{
+    display: block;
+    background-image: url('grid.svg');
+}
+
+.navbar{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 1rem 2rem;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    border-radius: 2rem;
+    margin-top: 12px;
+}
+
+.navbar > button{
+    border: none;
+    font-family: 'Courier New', Courier, monospace;
+    cursor: pointer;
+}
+
+.create_node_forms{
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 2px solid black;
+    padding: 1rem;
+    border-radius: .5rem;
+}
+
+.create_node_forms > h4{
+    font-family: 'Courier New', Courier, monospace;
+    margin-bottom: 2px;
+}
+
+.choose{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 10%;
+    font-family: 'Courier New', Courier, monospace;
+    display: none;
+}
