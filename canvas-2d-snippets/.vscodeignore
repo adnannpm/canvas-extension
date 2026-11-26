@@ -1,0 +1,7 @@
+test/**
+*.vsix
+.gitignore
+package-lock.json
+node_modules/typescript/bin/**
+node_modules/typescript/lib/**
+!node_modules/typescript/lib/typescript.js
