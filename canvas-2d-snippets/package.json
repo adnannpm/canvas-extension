@@ -1,37 +1,28 @@
 {
   "name": "canvas-2d-snippets",
-  "displayName": "Canvas 2D Snippets",
-  "description": "Snippet dan autocomplete JavaScript untuk native HTML Canvas 2D.",
-  "version": "0.4.0",
+  "displayName": "Canvas 2D Autocomplete",
+  "description": "Autocomplete (IntelliSense) VS Code untuk API native HTML5 Canvas 2D.",
+  "version": "0.6.0",
   "main": "./extension.cjs",
-  "activationEvents": ["onLanguage:javascript", "onLanguage:javascriptreact"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:html"
+  ],
   "publisher": "lks-local",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
-    "Snippets"
+    "Programming Languages",
+    "Other"
   ],
   "scripts": {
     "test": "node --test"
   },
   "dependencies": {
     "typescript": "5.9.3"
-  },
-  "contributes": {
-    "snippets": [
-      {
-        "language": "html",
-        "path": "./snippets/html.json"
-      },
-      {
-        "language": "javascript",
-        "path": "./snippets/javascript.json"
-      },
-      {
-        "language": "javascriptreact",
-        "path": "./snippets/javascript.json"
-      }
-    ]
   }
 }
