@@ -1,36 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client-side</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- crate node compoent -->
-    <div id="forms_create_node" class="create_node_forms">
-        <h4>Create Note</h4>
-        <input type="text" id="node-name" />
-        <button id="node-create">Create</button>
-    </div>
-
-    <div id="distance_range" class="create_node_forms">
-        <h4>Distance</h4>
-        <input type="number" id="distance_range_input" />
-        <button id="distance_btn">Create</button>
-    </div>
-
-    <h1 class="choose" id="choose">Choose target node</h1>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="navbar">
-        <button id="save">Save Image</button>
-        <button>Find Path</button>
-        <button id="connect" disabled>Connect</button>
-        <button id="delete" disabled>Delete</button>
-        <button id="clear">Clear</button>
+      <button id="save">Save Image</button>
+      <button id="find">Find Path</button>
+      <button id="connect">Connect</button>
+      <button id="delete">Delete</button>
+      <button id="clear">Clear</button>
     </div>
+    <div class="node_form" id="nodeForm">
+      <label for="input_card">Node</label>
+      <div>
+        <input type="text" id="input_card" />
+        <button id="submit_node">Submit</button>
+      </div>
+    </div>
+
+    <h1 class="info" id="info">Choose target node</h1>
 
     <canvas id="canvas"></canvas>
     <script src="main.js"></script>
-</body>
+  </body>
 </html>
